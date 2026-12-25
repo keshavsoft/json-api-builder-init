@@ -59,7 +59,7 @@ export function formatCli(report) {
     lines.push("");
     if (createdCount > 0) {
         lines.push(`${c.green}Done!${c.reset} Created ${createdCount} item(s)${existsCount ? `, ${existsCount} already existed` : ""}.`);
-        lines.push(`${c.dim}Next: npm install && npm start${c.reset}`);
+        lines.push(`${c.dim}Next: npx json-api-builder-templates-app${c.reset}`);
     } else {
         lines.push(`${c.dim}Nothing to create — all ${existsCount} item(s) already exist. Use --force to overwrite.${c.reset}`);
     }
