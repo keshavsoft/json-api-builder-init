@@ -10,5 +10,6 @@ export {
     createPublic,
     createData,
     createDataStore,
-    getStatus
-} from "./v1/index.js";
+    getStatus,
+    formatCli
+} from "./v2/index.js";
