@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>json-api-builder-init — Docs</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #14b8a6;
+      --code-bg: #030712;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0f766e;
+        --code-bg: #f1f5f9;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 { margin: 0 0 0.5rem; font-size: 2rem; }
+    h2 { margin-top: 2rem; font-size: 1.25rem; }
+    p.lead { color: var(--muted); margin-top: 0; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0 2rem; }
+    .links a {
+      text-decoration: none;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    th { color: var(--muted); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>json-api-builder-init</h1>
+    <p class="lead">
+      Initialize boilerplate starter files and folders in <code>process.cwd()</code> using starter files and ESTree templates from <code>json-api-builder-input</code>.
+    </p>
+
+    <div class="links">
+      <a href="https://www.npmjs.com/package/json-api-builder-init">npm package</a>
+      <a href="https://github.com/keshavsoft/json-api-builder-init">GitHub repo</a>
+      <a href="https://github.com/keshavsoft/json-api-builder-input">json-api-builder-input</a>
+      <a href="https://keshavsoft.github.io/json-api-builder-hook-app/">json-api-builder-hook-app</a>
+    </div>
+
+    <div class="card">
+      <h2>Quick Start (npx)</h2>
+      <pre><code>mkdir my-hono-api &amp;&amp; cd my-hono-api
+npx json-api-builder-init</code></pre>
+      <p>Check present / missing status or create a single item:</p>
+      <pre><code>npx json-api-builder-init status
+npx json-api-builder-init app create
+npx json-api-builder-init --force</code></pre>
+    </div>
+
+    <div class="card">
+      <h2>Starter Items</h2>
+      <table>
+        <thead>
+          <tr><th>Slug</th><th>Target</th><th>Source</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>packageJson</code></td><td><code>package.json</code></td><td><code>input.files["package.json"]</code></td></tr>
+          <tr><td><code>env</code></td><td><code>.env</code></td><td><code>input.files[".env"]</code></td></tr>
+          <tr><td><code>envLocal</code></td><td><code>.env.local</code></td><td><code>input.files[".env.local"]</code></td></tr>
+          <tr><td><code>readme</code></td><td><code>README.md</code></td><td><code>input.files["README.md"]</code></td></tr>
+          <tr><td><code>app</code></td><td><code>app.js</code></td><td><code>estree-printer(input.templates.app.simple)</code></td></tr>
+          <tr><td><code>public</code></td><td><code>public/</code></td><td><code>mkdir</code></td></tr>
+          <tr><td><code>data</code></td><td><code>data/</code></td><td><code>mkdir</code></td></tr>
+          <tr><td><code>dataStore</code></td><td><code>dataStore/</code></td><td><code>mkdir</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Programmatic Usage</h2>
+      <pre><code>import { initProject } from "json-api-builder-init";
+
+const result = initProject({
+  cwd: process.cwd(),
+  item: "all",
+  force: false
+});
+
+console.log(result);</code></pre>
+    </div>
+  </main>
+</body>
+</html>
