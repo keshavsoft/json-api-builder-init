@@ -1,6 +1,6 @@
 # json-api-builder-init
 
-[![npm version](https://img.shields.io/npm/v/json-api-builder-init)](https://www.npmjs.com/package/json-api-builder-init) [![docs](https://img.shields.io/badge/docs-GitHub%20Pages-0f766e)](https://keshavsoft.github.io/json-api-builder-init/)
+[![npm version](https://badge.fury.io/js/json-api-builder-init.svg)](https://www.npmjs.com/package/json-api-builder-init) [![docs](https://img.shields.io/badge/docs-GitHub%20Pages-0f766e)](https://keshavsoft.github.io/json-api-builder-init/)
 
 Initialize boilerplate starter files and folders directly inside `process.cwd()`, powered by starter files and ESTree templates from [`json-api-builder-input`](https://github.com/keshavsoft/json-api-builder-input) and [`estree-printer`](https://www.npmjs.com/package/estree-printer). Zero hardcoded starter content.
 
