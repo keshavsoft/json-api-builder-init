@@ -7,9 +7,8 @@ export {
     createEnvLocal,
     createReadme,
     createApp,
-    createPublic,
     createData,
     createDataStore,
     getStatus,
     formatCli
-} from "./v2/index.js";
+} from "./v3/index.js";
